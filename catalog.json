@@ -1,0 +1,5340 @@
+{
+  "modules": [
+    {
+      "schema_version": "0.1",
+      "id": "demo.extracted.normalize",
+      "version": "0.1.0",
+      "name": "Text Normalize (extracted)",
+      "capabilities": [
+        "text.normalize"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 30000,
+          "memory_mb": 256,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/EQevan/agentforge",
+        "revision": "69a1f55c14e13a17f1c6d6ff4388937ef1becef2",
+        "paths": [
+          "examples/extraction/text-agent/agent.py",
+          "examples/extraction/text-agent/LICENSE",
+          "examples/runnable/python-normalize/server.py",
+          "examples/runnable/python-normalize/invoke.py",
+          "examples/runnable/python-normalize/Dockerfile",
+          "examples/runnable/python-normalize/.dockerignore"
+        ],
+        "license": null,
+        "attribution": "MIT component; runtime fixture rights unresolved."
+      },
+      "dependencies": [],
+      "required_env": [],
+      "permissions": {
+        "network_hosts": [],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "langgraph.react-agent",
+      "version": "0.1.0",
+      "name": "LangGraph ReAct Agent",
+      "capabilities": [
+        "agent.react"
+      ],
+      "integration_mode": "whole_agent",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/react-agent",
+        "revision": "1aed783f714f37ede61c78101438775e2203a191",
+        "paths": [
+          "src/react_agent/__init__.py",
+          "src/react_agent/context.py",
+          "src/react_agent/graph.py",
+          "src/react_agent/prompts.py",
+          "src/react_agent/state.py",
+          "src/react_agent/tools.py",
+          "src/react_agent/utils.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "Copyright (c) 2024 LangChain; MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=1.2.11",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=1.6.0",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=1.6.1",
+          "kind": "package"
+        },
+        {
+          "name": "langchain",
+          "version": "langchain>=1.3.17",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-fireworks",
+          "version": "langchain-fireworks>=1.6.0",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily>=0.2.18",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        },
+        {
+          "name": "TAVILY_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.anthropic.com",
+          "api.tavily.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "langgraph.tavily-search",
+      "version": "0.1.0",
+      "name": "ReAct Web Search",
+      "capabilities": [
+        "web.search"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/react-agent",
+        "revision": "1aed783f714f37ede61c78101438775e2203a191",
+        "paths": [
+          "src/react_agent/context.py",
+          "src/react_agent/prompts.py",
+          "src/react_agent/tools.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "Copyright (c) 2024 LangChain; MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=1.2.11",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily>=0.2.18",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "TAVILY_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.tavily.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.arxiv",
+      "version": "0.1.0",
+      "name": "arXiv Paper Retriever",
+      "capabilities": [
+        "domain.arxiv-search"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "queries": {
+            "items": {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "src/legacy/configuration.py",
+          "src/legacy/state.py",
+          "src/legacy/prompts.py",
+          "src/legacy/utils.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [],
+      "permissions": {
+        "network_hosts": [
+          "export.arxiv.org",
+          "arxiv.org"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.brief",
+      "version": "0.1.0",
+      "name": "Research Brief Planner",
+      "capabilities": [
+        "research.brief"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "next": {
+            "type": "string"
+          },
+          "update": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "next",
+          "update"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "src/open_deep_research/deep_researcher.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.clarify",
+      "version": "0.1.0",
+      "name": "Research Scope Clarifier",
+      "capabilities": [
+        "research.clarify"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "next": {
+            "type": "string"
+          },
+          "update": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "next",
+          "update"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "src/open_deep_research/deep_researcher.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.completeness",
+      "version": "0.1.0",
+      "name": "Report Completeness Evaluator",
+      "capabilities": [
+        "evaluation.report-completeness"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "brief": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          },
+          "report": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "messages",
+          "report",
+          "brief"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evaluation": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "evaluation"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "tests/prompts.py",
+          "tests/evaluators.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.compress",
+      "version": "0.1.0",
+      "name": "Research Findings Compressor",
+      "capabilities": [
+        "research.compress"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "src/open_deep_research/deep_researcher.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.evidence",
+      "version": "0.1.0",
+      "name": "Tool Evidence Collector",
+      "capabilities": [
+        "memory.evidence-collection"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "notes": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "notes"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [],
+      "permissions": {
+        "network_hosts": [],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.history",
+      "version": "0.1.0",
+      "name": "Conversation History Trimmer",
+      "capabilities": [
+        "memory.history-trim"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [],
+      "permissions": {
+        "network_hosts": [],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.pubmed",
+      "version": "0.1.0",
+      "name": "PubMed Literature Retriever",
+      "capabilities": [
+        "domain.pubmed-search"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "queries": {
+            "items": {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "src/legacy/configuration.py",
+          "src/legacy/state.py",
+          "src/legacy/prompts.py",
+          "src/legacy/utils.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "NCBI_EMAIL",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "eutils.ncbi.nlm.nih.gov",
+          "pubmed.ncbi.nlm.nih.gov"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.relevance",
+      "version": "0.1.0",
+      "name": "Report Relevance Evaluator",
+      "capabilities": [
+        "evaluation.report-relevance"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          },
+          "report": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "messages",
+          "report"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evaluation": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "evaluation"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "tests/prompts.py",
+          "tests/evaluators.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.report",
+      "version": "0.1.0",
+      "name": "Research Report Writer",
+      "capabilities": [
+        "research.report"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "brief": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "brief",
+          "notes",
+          "messages"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "report": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "report"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "src/open_deep_research/deep_researcher.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.researcher",
+      "version": "0.1.0",
+      "name": "Focused Topic Researcher",
+      "capabilities": [
+        "research.focused"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "src/open_deep_research/deep_researcher.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        },
+        {
+          "name": "TAVILY_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com",
+          "api.tavily.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.search",
+      "version": "0.1.0",
+      "name": "Parallel Web Research Search",
+      "capabilities": [
+        "research.web-search"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "queries": {
+            "items": {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "TAVILY_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.tavily.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.structure",
+      "version": "0.1.0",
+      "name": "Report Structure Evaluator",
+      "capabilities": [
+        "evaluation.report-structure"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          },
+          "report": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "messages",
+          "report"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evaluation": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "evaluation"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "tests/prompts.py",
+          "tests/evaluators.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.summarize",
+      "version": "0.1.0",
+      "name": "Webpage Evidence Summarizer",
+      "capabilities": [
+        "research.webpage-summary"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.supervisor",
+      "version": "0.1.0",
+      "name": "Research Team Coordinator",
+      "capabilities": [
+        "research.coordinate"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "brief": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "brief": {
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "raw_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "brief",
+          "notes",
+          "raw_notes"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "src/open_deep_research/deep_researcher.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        },
+        {
+          "name": "TAVILY_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com",
+          "api.tavily.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "research.whole-agent",
+      "version": "0.1.0",
+      "name": "Open Deep Research Agent",
+      "capabilities": [
+        "research.end-to-end"
+      ],
+      "integration_mode": "whole_agent",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "report": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "report"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "runtime/Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 120000,
+          "memory_mb": 512,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/langchain-ai/open_deep_research",
+        "revision": "1b7d2e80db9faa586165c60e09096dbbfd483a64",
+        "paths": [
+          "src/open_deep_research/configuration.py",
+          "src/open_deep_research/deep_researcher.py",
+          "src/open_deep_research/prompts.py",
+          "src/open_deep_research/state.py",
+          "src/open_deep_research/utils.py",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "license": "MIT",
+        "attribution": "LangChain Open Deep Research; upstream MIT license retained."
+      },
+      "dependencies": [
+        {
+          "name": "langgraph",
+          "version": "langgraph>=0.5.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-community",
+          "version": "langchain-community>=0.3.9",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-openai",
+          "version": "langchain-openai>=0.3.28",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-anthropic",
+          "version": "langchain-anthropic>=0.3.15",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-mcp-adapters",
+          "version": "langchain-mcp-adapters>=0.1.6",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-deepseek",
+          "version": "langchain-deepseek>=0.1.2",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-tavily",
+          "version": "langchain-tavily",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-groq",
+          "version": "langchain-groq>=0.2.4",
+          "kind": "package"
+        },
+        {
+          "name": "openai",
+          "version": "openai>=1.99.2",
+          "kind": "package"
+        },
+        {
+          "name": "tavily-python",
+          "version": "tavily-python>=0.5.0",
+          "kind": "package"
+        },
+        {
+          "name": "arxiv",
+          "version": "arxiv>=2.1.3",
+          "kind": "package"
+        },
+        {
+          "name": "pymupdf",
+          "version": "pymupdf>=1.25.3",
+          "kind": "package"
+        },
+        {
+          "name": "xmltodict",
+          "version": "xmltodict>=0.14.2",
+          "kind": "package"
+        },
+        {
+          "name": "linkup-sdk",
+          "version": "linkup-sdk>=0.2.3",
+          "kind": "package"
+        },
+        {
+          "name": "duckduckgo-search",
+          "version": "duckduckgo-search>=3.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "exa-py",
+          "version": "exa-py>=1.8.8",
+          "kind": "package"
+        },
+        {
+          "name": "requests",
+          "version": "requests>=2.32.3",
+          "kind": "package"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "beautifulsoup4==4.14.3",
+          "kind": "package"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "python-dotenv>=1.0.1",
+          "kind": "package"
+        },
+        {
+          "name": "pytest",
+          "version": "pytest",
+          "kind": "package"
+        },
+        {
+          "name": "httpx",
+          "version": "httpx>=0.24.0",
+          "kind": "package"
+        },
+        {
+          "name": "markdownify",
+          "version": "markdownify>=0.11.6",
+          "kind": "package"
+        },
+        {
+          "name": "azure-identity",
+          "version": "azure-identity>=1.21.0",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search",
+          "version": "azure-search>=1.0.0b2",
+          "kind": "package"
+        },
+        {
+          "name": "azure-search-documents",
+          "version": "azure-search-documents>=11.5.2",
+          "kind": "package"
+        },
+        {
+          "name": "rich",
+          "version": "rich>=13.0.0",
+          "kind": "package"
+        },
+        {
+          "name": "langgraph-cli",
+          "version": "langgraph-cli[inmem]>=0.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "langsmith",
+          "version": "langsmith>=0.3.37",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-vertexai",
+          "version": "langchain-google-vertexai>=2.0.25",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-google-genai",
+          "version": "langchain-google-genai>=2.1.5",
+          "kind": "package"
+        },
+        {
+          "name": "ipykernel",
+          "version": "ipykernel>=6.29.5",
+          "kind": "package"
+        },
+        {
+          "name": "supabase",
+          "version": "supabase>=2.15.3",
+          "kind": "package"
+        },
+        {
+          "name": "mcp",
+          "version": "mcp>=1.9.4",
+          "kind": "package"
+        },
+        {
+          "name": "langchain-aws",
+          "version": "langchain-aws>=0.2.28",
+          "kind": "package"
+        },
+        {
+          "name": "pandas",
+          "version": "pandas>=2.3.1",
+          "kind": "package"
+        },
+        {
+          "name": "jsonschema",
+          "version": "jsonschema==4.26.0",
+          "kind": "package"
+        }
+      ],
+      "required_env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        },
+        {
+          "name": "TAVILY_API_KEY",
+          "description": "User-supplied runtime credential",
+          "required": true
+        }
+      ],
+      "permissions": {
+        "network_hosts": [
+          "api.openai.com",
+          "api.tavily.com"
+        ],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "id": "text.normalize",
+      "version": "0.1.0",
+      "name": "Text Normalize",
+      "capabilities": [
+        "text.normalize"
+      ],
+      "integration_mode": "extracted",
+      "languages": [
+        "python"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "runtime": {
+        "transport": "container_http",
+        "recipe_ref": "Dockerfile",
+        "health_path": "/health",
+        "invoke_path": "/invoke",
+        "limits": {
+          "timeout_ms": 30000,
+          "memory_mb": 256,
+          "cpu_count": 1.0,
+          "process_count": 64
+        }
+      },
+      "source": {
+        "repository": "https://github.com/EQevan/agentforge",
+        "revision": "721a528997a20bd99f9702c4c0cfa1981ff5dd21",
+        "paths": [
+          "examples/runnable/python-normalize/agent.py",
+          "examples/runnable/python-normalize/server.py",
+          "examples/runnable/python-normalize/invoke.py",
+          "examples/runnable/python-normalize/Dockerfile",
+          "examples/runnable/python-normalize/.dockerignore"
+        ],
+        "license": null,
+        "attribution": "AgentForge hand-authored runtime fixture; rights unresolved."
+      },
+      "dependencies": [],
+      "required_env": [],
+      "permissions": {
+        "network_hosts": [],
+        "readable_paths": [],
+        "writable_paths": []
+      },
+      "verification": {
+        "status": "not_run",
+        "run_ids": [],
+        "test_suite_id": null,
+        "reason": null
+      }
+    }
+  ],
+  "classifications": {
+    "demo.extracted.normalize@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "demo.extracted.normalize",
+          "version": "0.1.0"
+        },
+        "description": "Manual text normalization demo; unverified metadata.",
+        "categories": [
+          "execution"
+        ],
+        "subcategories": [
+          "execution.text_processing"
+        ],
+        "tags": [
+          "hackathon",
+          "normalization",
+          "text"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-03T22:40:57.585328Z"
+    },
+    "langgraph.react-agent@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "langgraph.react-agent",
+          "version": "0.1.0"
+        },
+        "description": "Official LangGraph ReAct source candidate. Source preparation only; live execution not run.",
+        "categories": [
+          "cognition"
+        ],
+        "subcategories": [
+          "cognition.reasoning"
+        ],
+        "tags": [
+          "langgraph",
+          "react",
+          "source-prepared"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-03T22:56:06.513785Z"
+    },
+    "langgraph.tavily-search@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "langgraph.tavily-search",
+          "version": "0.1.0"
+        },
+        "description": "Official LangGraph ReAct source candidate. Source preparation only; live execution not run.",
+        "categories": [
+          "perception"
+        ],
+        "subcategories": [
+          "perception.web_search"
+        ],
+        "tags": [
+          "langgraph",
+          "react",
+          "source-prepared"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-03T22:56:06.522624Z"
+    },
+    "research.arxiv@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.arxiv",
+          "version": "0.1.0"
+        },
+        "description": "Retrieve research-paper metadata and abstracts from arXiv. Source candidate; live execution not run.",
+        "categories": [
+          "domain"
+        ],
+        "subcategories": [
+          "domain.academic_research"
+        ],
+        "tags": [
+          "archived-upstream",
+          "arxiv",
+          "open-deep-research",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:21:13.481096Z"
+    },
+    "research.brief@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.brief",
+          "version": "0.1.0"
+        },
+        "description": "Turn a conversation into a focused research question and supervisor brief. Source candidate; live execution not run.",
+        "categories": [
+          "cognition"
+        ],
+        "subcategories": [
+          "cognition.research_planning"
+        ],
+        "tags": [
+          "archived-upstream",
+          "brief",
+          "open-deep-research",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:05:04.756384Z"
+    },
+    "research.clarify@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.clarify",
+          "version": "0.1.0"
+        },
+        "description": "Ask targeted clarification questions before beginning research. Source candidate; live execution not run.",
+        "categories": [
+          "cognition"
+        ],
+        "subcategories": [
+          "cognition.requirement_clarification"
+        ],
+        "tags": [
+          "archived-upstream",
+          "clarify",
+          "open-deep-research",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:05:04.763921Z"
+    },
+    "research.completeness@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.completeness",
+          "version": "0.1.0"
+        },
+        "description": "Assess coverage against the request and research brief. Source candidate; live execution not run.",
+        "categories": [
+          "evaluation"
+        ],
+        "subcategories": [
+          "evaluation.report_completeness"
+        ],
+        "tags": [
+          "archived-upstream",
+          "completeness",
+          "open-deep-research",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:21:13.503955Z"
+    },
+    "research.compress@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.compress",
+          "version": "0.1.0"
+        },
+        "description": "Condense research messages into a summary while retaining raw evidence notes. Source candidate; live execution not run.",
+        "categories": [
+          "memory"
+        ],
+        "subcategories": [
+          "memory.research_compression"
+        ],
+        "tags": [
+          "archived-upstream",
+          "compress",
+          "open-deep-research",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:05:04.771182Z"
+    },
+    "research.evidence@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.evidence",
+          "version": "0.1.0"
+        },
+        "description": "Collect tool-response evidence from research conversation history. Source candidate; live execution not run.",
+        "categories": [
+          "memory"
+        ],
+        "subcategories": [
+          "memory.evidence_management"
+        ],
+        "tags": [
+          "archived-upstream",
+          "evidence",
+          "open-deep-research",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:21:13.518095Z"
+    },
+    "research.history@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.history",
+          "version": "0.1.0"
+        },
+        "description": "Trim conversation history to the last assistant boundary for context recovery. Source candidate; live execution not run.",
+        "categories": [
+          "memory"
+        ],
+        "subcategories": [
+          "memory.conversation_management"
+        ],
+        "tags": [
+          "archived-upstream",
+          "history",
+          "open-deep-research",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:21:13.524744Z"
+    },
+    "research.pubmed@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.pubmed",
+          "version": "0.1.0"
+        },
+        "description": "Retrieve biomedical literature and abstracts from PubMed. Source candidate; live execution not run.",
+        "categories": [
+          "domain"
+        ],
+        "subcategories": [
+          "domain.biomedical_research"
+        ],
+        "tags": [
+          "archived-upstream",
+          "open-deep-research",
+          "pubmed",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:21:13.532402Z"
+    },
+    "research.relevance@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.relevance",
+          "version": "0.1.0"
+        },
+        "description": "Assess whether a research report answers the original request. Source candidate; live execution not run.",
+        "categories": [
+          "evaluation"
+        ],
+        "subcategories": [
+          "evaluation.report_relevance"
+        ],
+        "tags": [
+          "archived-upstream",
+          "open-deep-research",
+          "relevance",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:21:13.539857Z"
+    },
+    "research.report@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.report",
+          "version": "0.1.0"
+        },
+        "description": "Write a structured research report from a brief, conversation and collected notes. Source candidate; live execution not run.",
+        "categories": [
+          "execution"
+        ],
+        "subcategories": [
+          "execution.report_generation"
+        ],
+        "tags": [
+          "archived-upstream",
+          "open-deep-research",
+          "report",
+          "research",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:05:04.779138Z"
+    },
+    "research.researcher@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.researcher",
+          "version": "0.1.0"
+        },
+        "description": "Run the bounded researcher, tool execution and findings compression loop. Source candidate; live execution not run.",
+        "categories": [
+          "cognition",
+          "orchestration"
+        ],
+        "subcategories": [
+          "cognition.focused_research",
+          "orchestration.tool_loop"
+        ],
+        "tags": [
+          "archived-upstream",
+          "open-deep-research",
+          "research",
+          "researcher",
+          "source-candidate"
+        ]
+      },
+      "revision": 2,
+      "updated_at": "2026-12-04T00:21:13.553534Z"
+    },
+    "research.search@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.search",
+          "version": "0.1.0"
+        },
+        "description": "Run a bounded batch of Tavily research searches and return source results. Source candidate; live execution not run.",
+        "categories": [
+          "perception"
+        ],
+        "subcategories": [
+          "perception.web_search"
+        ],
+        "tags": [
+          "archived-upstream",
+          "open-deep-research",
+          "research",
+          "search",
+          "source-candidate"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:05:04.792720Z"
+    },
+    "research.structure@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.structure",
+          "version": "0.1.0"
+        },
+        "description": "Assess report structure, organization and cohesion. Source candidate; live execution not run.",
+        "categories": [
+          "evaluation"
+        ],
+        "subcategories": [
+          "evaluation.report_structure"
+        ],
+        "tags": [
+          "archived-upstream",
+          "open-deep-research",
+          "research",
+          "source-candidate",
+          "structure"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:21:13.566403Z"
+    },
+    "research.summarize@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.summarize",
+          "version": "0.1.0"
+        },
+        "description": "Summarize supplied webpage content and preserve key evidence excerpts. Source candidate; live execution not run.",
+        "categories": [
+          "perception"
+        ],
+        "subcategories": [
+          "perception.webpage_summary"
+        ],
+        "tags": [
+          "archived-upstream",
+          "open-deep-research",
+          "research",
+          "source-candidate",
+          "summarize"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:05:04.799089Z"
+    },
+    "research.supervisor@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.supervisor",
+          "version": "0.1.0"
+        },
+        "description": "Delegate research topics to parallel researchers and collect their findings. Source candidate; live execution not run.",
+        "categories": [
+          "orchestration"
+        ],
+        "subcategories": [
+          "orchestration.research_delegation"
+        ],
+        "tags": [
+          "archived-upstream",
+          "open-deep-research",
+          "research",
+          "source-candidate",
+          "supervisor"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-04T00:05:04.806261Z"
+    },
+    "research.whole-agent@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "research.whole-agent",
+          "version": "0.1.0"
+        },
+        "description": "Preserve the complete clarification, planning, research and report workflow. Source candidate; live execution not run.",
+        "categories": [
+          "domain",
+          "orchestration"
+        ],
+        "subcategories": [
+          "domain.research_agent",
+          "orchestration.research_workflow"
+        ],
+        "tags": [
+          "archived-upstream",
+          "open-deep-research",
+          "research",
+          "source-candidate",
+          "whole_agent"
+        ]
+      },
+      "revision": 2,
+      "updated_at": "2026-12-04T00:21:13.584764Z"
+    },
+    "text.normalize@0.1.0": {
+      "schema_version": "0.1",
+      "classification": {
+        "schema_version": "0.1",
+        "module": {
+          "id": "text.normalize",
+          "version": "0.1.0"
+        },
+        "description": "Hackathon example: normalize whitespace in text. Manually selected source; execution not verified.",
+        "categories": [
+          "execution"
+        ],
+        "subcategories": [
+          "execution.text_processing"
+        ],
+        "tags": [
+          "hackathon",
+          "normalization",
+          "text"
+        ]
+      },
+      "revision": 1,
+      "updated_at": "2026-12-03T22:25:32.697449Z"
+    }
+  }
+}

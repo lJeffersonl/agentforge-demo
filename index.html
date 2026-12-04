@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="app-base" content=".">
+  <meta name="theme-color" content="#f6f8fb">
+  <title>AgentForge · Module registry</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./studio.css?v=console-3">
+  <script type="module" src="./app.js?v=console-2"></script>
+<style>.advanced,#cancel-search{display:none!important}</style></head>
+<body>
+  <svg class="symbol-sheet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="registry-icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="module-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="code-icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="AgentForge home"><span class="brand-mark"><svg aria-hidden="true"><use href="#registry-icon"/></svg></span><span>AgentForge</span></a>
+    <div class="workspace-switch"><span class="workspace-initial">L</span><div><strong>Public demo</strong><small>Static preview</small></div><span class="workspace-version">0.1</span></div>
+    <p class="nav-label">Workspace</p>
+    <nav aria-label="Workspace sections">
+      <button id="nav-library" class="nav-link active" aria-current="page"><svg aria-hidden="true"><use href="#module-icon"/></svg>Module library</button>
+      <button id="nav-workbench" class="nav-link"><svg aria-hidden="true"><use href="#search-icon"/></svg>Search</button>
+      
+    </nav>
+    <div class="sidebar-bottom"><span class="environment-dot"></span><div><strong>GitHub Pages</strong><small>Static snapshot · No backend required</small></div></div>
+  </aside>
+  <div class="application">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="view-label">Module library</strong></div><span id="connection" class="connection" role="status">Connecting…</span></header>
+    <main id="main" class="shell">
+      <section id="workbench-view" aria-labelledby="workbench-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">Discovery</p><h1 id="workbench-title">Search modules</h1><p class="page-description">Find reusable capabilities by keyword, function and verification state.</p></div><span class="protocol-tag">HTTP / JSON · v0.1</span></div>
+        <div class="workbench-grid">
+          <form id="search-form" class="panel search-panel">
+            <label for="search-text">Keywords</label>
+            <div class="search-input"><svg aria-hidden="true"><use href="#search-icon"/></svg><input id="search-text" type="search" maxlength="500" placeholder="Search research, report generation, web search…" autocomplete="off"></div>
+            <p class="field-note">Matches module names, descriptions, capabilities and tags.</p>
+            <details class="advanced"><summary>Advanced filters</summary><div class="advanced-fields">
+              <label for="capabilities">Capability IDs <span>Comma-separated</span></label><input id="capabilities" placeholder="research.report, web.search">
+              <label for="env-names">Available environment variables <span>Names only</span></label><input id="env-names" placeholder="OPENAI_API_KEY"><p class="field-note">Enter configuration names, never secret values.</p>
+            </div></details>
+            <div class="form-actions"><button id="search-submit" class="button primary" type="submit"><svg aria-hidden="true"><use href="#search-icon"/></svg>Search modules</button><span>Static snapshot · Browser search</span></div>
+            <div id="search-progress" class="search-progress" hidden><span class="spinner" aria-hidden="true"></span><span id="search-progress-text">Searching…</span><button id="cancel-search" type="button" class="text-button">Cancel</button></div>
+            <p id="search-error" class="form-error" role="alert" hidden></p>
+          </form>
+          <aside class="panel filters-panel" aria-labelledby="tools-title">
+            <h2 id="tools-title">Filters</h2>
+            <fieldset id="category-filters"><legend>Functional areas</legend><div class="area-options" id="areas"></div></fieldset>
+            <label for="verification">Verification status</label><select id="verification"><option value="">All states</option><option value="passed">Passed · recorded</option><option value="not_run">Not run</option><option value="failed">Failed · recorded</option><option value="skipped">Skipped</option></select>
+            <p class="field-note">Search matches metadata. It does not run or verify modules.</p>
+          </aside>
+        </div>
+        <section id="results-section" class="collection" aria-labelledby="results-title" hidden>
+          <div class="collection-heading"><h2 id="results-title">Search results</h2><p id="result-count"></p></div>
+          <p id="coverage-note" class="coverage-note" hidden></p><div id="results-list" class="module-grid"></div>
+          <div class="pagination"><button id="results-prev" class="button subtle">Previous</button><span id="results-page"></span><button id="results-next" class="button subtle">Next</button></div>
+        </section>
+      </section>
+      <section id="library-view" aria-labelledby="library-title">
+        <div class="page-heading"><div><p class="eyebrow">Registry</p><h1 id="library-title">Module library</h1><p class="page-description">Reusable capabilities with explicit interfaces and traceable source.</p></div><div class="heading-actions"><button id="refresh-library" class="button subtle">Refresh</button><button id="open-search" class="button primary"><svg aria-hidden="true"><use href="#search-icon"/></svg>Search modules</button></div></div>
+        <div class="registry-notice"><span class="notice-marker">i</span><p>Static demo of 20 recorded modules. Browser search only; live imports, execution and editing are unavailable.</p><span class="protocol-tag">ModuleSpec 0.1</span></div>
+        <div class="collection-heading library-toolbar"><h2>Registered modules</h2><span id="library-range" class="muted"></span></div>
+        <div id="library-list" class="module-grid"></div>
+        <div class="pagination"><button id="library-prev" class="button subtle">Previous</button><span id="library-page"></span><button id="library-next" class="button subtle">Next</button></div>
+      </section>
+      
+      <section id="selection-tray" class="selection-tray" aria-labelledby="selection-title" hidden><div><h3 id="selection-title">Selected modules</h3><p id="selection-summary"></p><p class="field-note">Exact version references for handoff. Selection is stored in this tab.</p></div><div class="selection-actions"><button id="copy-selection" class="button primary">Copy references</button><button id="clear-selection" class="text-button">Clear selection</button></div></section>
+    </main>
+    <footer class="shell footer"><span>AgentForge <span class="footer-divider">/</span> Module registry</span><span>Static catalog snapshot · No execution or live imports</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="module-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><p class="eyebrow">Module details</p><button id="close-dialog" class="close-button" aria-label="Close module details">Close <span aria-hidden="true">×</span></button></div><div id="dialog-content"></div></dialog>
+</body>
+</html>
